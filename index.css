@@ -1,0 +1,42 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@500;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+html,body{overflow-x:clip}
+@media (max-width:1535px){header nav{display:none!important}}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){section h2{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 90%}}}
+@keyframes rise{from{opacity:0;translate:0 30px}}
+@media (prefers-reduced-motion:no-preference){.door-icon{animation:bob 2.6s ease-in-out infinite}.door-panel,.door-item{animation:pop .45s ease both}}
+@keyframes bob{50%{translate:0 -8px}}
+@keyframes pop{from{opacity:0;translate:0 24px}}
+.cine{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;color:#fff;font-family:Cinzel,serif;--px:0;--py:0;background:#080a1f}
+.cine-bg{position:absolute;inset:-3%;width:106%;height:106%;translate:calc(var(--px)*-30px) calc(var(--py)*-20px);transition:translate .2s}
+.cine-hero{position:absolute;right:0;bottom:0;height:62%;max-width:60%;translate:calc(var(--px)*24px) 0}
+.cine-dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cine-orb{filter:drop-shadow(0 0 18px #6fe8ff);animation:glow 1.8s ease-in-out infinite alternate}
+.cine-top{position:absolute;top:0;left:50%;translate:-50% 0;display:flex!important;gap:2rem;padding:14px 48px;background:#0b0d1ee6;clip-path:polygon(0 0,100% 0,93% 100%,7% 100%);font-size:13px;font-weight:700;white-space:nowrap}
+.cine-top button:hover{color:#ffc27a;text-shadow:0 0 12px #ff9a4a}
+.cine-join{position:absolute;top:16px;right:18px;padding:10px 18px;border:1px solid #ffc27a;background:#0b0d1ecc;font-weight:700;font-size:12px}
+.cine-dock{position:absolute;top:50%;translate:0 -50%;display:flex;flex-direction:column;gap:14px;padding:16px 10px;border-radius:16px;background:#0b0d1ebf;backdrop-filter:blur(8px);font-size:11px;text-align:center}
+.cine-dock.left{left:14px}.cine-dock.right{right:14px}.cine-dock span{display:block;font-size:22px}
+.cine-dock>*{transition:scale .2s}.cine-dock>*:hover{scale:1.2;color:#ffc27a}.cine-dock a{font-weight:700;font-size:15px;padding:6px}
+.cine-title{position:absolute;top:44%;left:50%;translate:-50% -50%;width:80%;text-align:center;letter-spacing:.12em;font-size:14px}
+.cine-title h1{font-family:'Cinzel Decorative',serif;font-size:clamp(2.4rem,9vw,7.5rem);letter-spacing:0;line-height:1.2;background:linear-gradient(100deg,#8ee9ff,#fff 25%,#c9a86a 45%,#fff 60%,#8ee9ff 80%);background-size:250%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 12px #000a);animation:shine 6s linear infinite}
+.cine-scroll{position:absolute;bottom:0;left:50%;translate:-50% 0;font-size:12px;letter-spacing:.3em}
+.cine-scroll i{display:block;width:2px;height:48px;margin:8px auto 0;background:linear-gradient(#fff,transparent);animation:glow 1.2s infinite alternate}
+@keyframes shine{to{background-position:250%}}@keyframes glow{from{opacity:.4}}
+@media (max-width:700px){.cine-top{display:none!important}.cine-hero{height:34%}.cine-dock{top:auto;bottom:80px;translate:0;flex-direction:row;padding:8px}.cine-dock.right{top:70px;bottom:auto;right:50%;translate:50% 0}.cine-title{width:94%}}
+@media (prefers-reduced-motion:reduce){.cine *{animation:none!important}}
+.cine-cape{transform-origin:240px 175px;animation:cape 3.5s ease-in-out infinite alternate}@keyframes cape{to{transform:rotate(-5deg) skewY(3deg)}}
+
+.cine-dock{border:1px solid #ffffff2e;box-shadow:0 10px 40px #0008,inset 0 0 24px #a78bfa22;border-radius:28px}
+.cine-dock span{display:grid;place-items:center;width:46px;height:46px;margin:0 auto 4px;border-radius:15px;background:linear-gradient(135deg,#65d9ff40,#ff4fd840);border:1px solid #ffffff40;transition:.25s}
+.cine-dock.right span{margin:0;border-radius:50%}
+.cine-dock>*:hover span,.cine-dock>*:focus-visible span{background:linear-gradient(135deg,#65d9ff,#ff4fd8);color:#0b0d1e;box-shadow:0 0 22px #ff4fd8aa;rotate:-8deg}
+.cine-dock>*:hover{scale:1.08}.cine-dock a{padding:0}
+.cine-hero.star{right:40px;height:70%;filter:drop-shadow(0 0 3px #9ff0ff) drop-shadow(0 0 22px #a78bfa)}
+@media (max-width:700px){.cine-hero.star{height:34%;right:-20px}.cine-dock span{width:38px;height:38px;margin-bottom:2px}.cine-dock{white-space:nowrap}}
+.orbit{animation:orbit 7s linear infinite}@keyframes orbit{to{stroke-dashoffset:-712}}
+.cine .cine-join{display:flex;align-items:center;gap:8px;z-index:5;border:2px solid transparent;border-radius:99px;padding:11px 22px;font-size:14px;letter-spacing:.06em;background:linear-gradient(#120c26,#120c26) padding-box,linear-gradient(90deg,#65d9ff,#ff4fd8,#ffc27a,#65d9ff) border-box;background-size:100%,200%;box-shadow:0 0 24px #ff4fd877;animation:ring 3s linear infinite;transition:scale .2s}
+.cine-join:hover{scale:1.08}.cine-join b{color:#ffc27a}.cine-join i{font-style:normal;color:#65d9ff}
+@keyframes ring{to{background-position:0,200%}}
