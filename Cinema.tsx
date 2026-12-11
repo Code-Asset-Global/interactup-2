@@ -11,16 +11,23 @@ export default function Cinema(){
  useEffect(()=>{
   const el=root.current!,c=cv.current!,x=c.getContext('2d')!,head=document.querySelector('header') as HTMLElement|null;
   if(head&&getComputedStyle(head).position==='sticky')el.style.marginTop=-head.offsetHeight+'px';
-  const io=new IntersectionObserver(([e])=>{if(head)head.style.visibility=e.intersectionRatio>.35?'hidden':''},{threshold:[0,.35,.36,1]});io.observe(el);
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const dots=Array.from({length:90},()=>({x:Math.random(),y:Math.random(),r:Math.random()*2.5+.5,s:Math.random()*.0012+.0003}));
-  let id=0;
-  const draw=()=>{const w=c.width=c.clientWidth,h=c.height=c.clientHeight;
-   for(const d of dots){if(!still)d.y=(d.y-d.s+1)%1;x.beginPath();x.arc((d.x+Math.sin(d.y*9)*.02)*w,d.y*h,d.r,0,7);x.fillStyle=`rgba(${170+d.r*28},220,255,.8)`;x.shadowBlur=12;x.shadowColor='#8ee9ff';x.fill()}
-   if(!still)id=requestAnimationFrame(draw)};draw();
-  const move=(e:PointerEvent)=>{if(still)return;el.style.setProperty('--px',String(e.clientX/innerWidth-.5));el.style.setProperty('--py',String(e.clientY/innerHeight-.5))};
-  el.addEventListener('pointermove',move);
-  return()=>{cancelAnimationFrame(id);io.disconnect();el.removeEventListener('pointermove',move);if(head)head.style.visibility=''};
+  let on=true,id=0,w=0,h=0,raf=0,px=0,py=0;
+  const io=new IntersectionObserver(([e])=>{on=e.isIntersecting;if(head)head.style.visibility=e.intersectionRatio>.35?'hidden':''},{threshold:[0,.35,.36,1]});io.observe(el);
+  // glow dot ek baar banta hai (pehle har frame 90 baar shadowBlur chalta tha = bada lag)
+  const sp=document.createElement('canvas');sp.width=sp.height=48;const s=sp.getContext('2d')!;
+  s.shadowBlur=12;s.shadowColor='#8ee9ff';s.fillStyle='rgba(200,235,255,.85)';s.beginPath();s.arc(24,24,6,0,7);s.fill();
+  const rs=()=>{const d=Math.min(devicePixelRatio,1.5);w=c.clientWidth;h=c.clientHeight;c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0)};rs();addEventListener('resize',rs);
+  const dots=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),r:Math.random()*2.5+.5,s:Math.random()*.0012+.0003}));
+  const draw=()=>{if(!still)id=requestAnimationFrame(draw);if(!on||document.hidden)return;
+   x.clearRect(0,0,w,h);
+   for(const d of dots){if(!still)d.y=(d.y-d.s+1)%1;const k=(d.r*2+12)*1.0;x.drawImage(sp,(d.x+Math.sin(d.y*9)*.02)*w-k/2,d.y*h-k/2,k,k)}};
+  id=requestAnimationFrame(draw);
+  // mouse move par CSS variable ek frame me sirf ek baar (pehle har event par style recalc)
+  const flush=()=>{raf=0;el.style.setProperty('--px',String(px));el.style.setProperty('--py',String(py))};
+  const move=(e:PointerEvent)=>{if(still)return;px=e.clientX/innerWidth-.5;py=e.clientY/innerHeight-.5;if(!raf)raf=requestAnimationFrame(flush)};
+  el.addEventListener('pointermove',move,{passive:true});
+  return()=>{cancelAnimationFrame(id);cancelAnimationFrame(raf);io.disconnect();removeEventListener('resize',rs);el.removeEventListener('pointermove',move);if(head)head.style.visibility=''};
  },[]);
  return(<section ref={root} className="cine">
   <Galaxy/>
