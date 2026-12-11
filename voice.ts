@@ -182,7 +182,7 @@ function tts(line:Line,fire:()=>void=()=>{}):Promise<R>{
 async function speak(line:Line,my:number):Promise<boolean>{
  const until=Date.now()+(line.waitMs??0);
  let fired=false;const fire=()=>{if(fired)return;fired=true;try{line.sfx?.()}catch{}};
- for(;;){
+ try{for(;;){
   if(my!==epoch)return false;
   let r=await mp3(line.srcs,fire);
   if(my!==epoch)return false;
@@ -192,7 +192,7 @@ async function speak(line:Line,my:number):Promise<boolean>{
   if(r==='fail')return false;
   const left=until-Date.now(); // blocked: click/tap ka intezaar
   if(left<=0||!(await nextGesture(left)))return false;
- }
+ }}finally{if(!fired&&my===epoch)fire()} // voice na bol paye (blocked/koi voice nahi) tab bhi ACCESS GRANTED ki sound zaroor bajegi
 }
 
 /* ---------- Public API ---------- */
