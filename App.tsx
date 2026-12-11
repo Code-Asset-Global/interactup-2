@@ -4,6 +4,7 @@ import Stage from './Stage';
 import Connect from './Connect';
 import Ask from './Ask';
 import Moments from './Moments';
+import Descent from './Descent';
 import RubikIntro from './RubikIntro';
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import {
@@ -2962,6 +2963,7 @@ export default function App() {
             </div>
           </section>
       <Moments />
+      <Descent />
       <Stage />
 
           {/* 2. AUDIENCE-BASED NAVIGATION: "WHAT BRINGS YOU HERE?" */}
